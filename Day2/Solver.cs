@@ -33,12 +33,12 @@ public class Solver
             cnt[waypoints.IndexOf(instruction)]++;
         }
 
-        var rearanged = Enumerable.Repeat('r', cnt[0]).ToList();
+        var rearranged = Enumerable.Repeat('r', cnt[0]);
         for (int i = 1; i < 6; i++)
         {
-            rearanged.AddRange(Enumerable.Repeat(waypoints[length - i], cnt[i]));
+            rearranged = rearranged.Concat(Enumerable.Repeat(waypoints[length - i], cnt[i]));
         }
         
-        return Solve(rearanged);
+        return Solve(rearranged);
     }
 }
